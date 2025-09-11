@@ -179,14 +179,12 @@ class Percent(Computation):
         """
         # If the user has provided a total, use that
         if self._total is not None:
-            total = self._total
-        # Otherwise compute the sum of all the values in that column to
-        # act as our denominator
-        else:
             total = table.aggregate(Sum(self._column_name))
             # Raise error if sum is less than or equal to zero
             if total <= 0:
                 raise DataTypeError('The sum of column values must be a positive number')
+        else:
+            total = self._total
 
         # Create a list new rows
         new_column = []
