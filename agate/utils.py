@@ -149,7 +149,7 @@ def max_precision(values):
     precision = getcontext().prec
 
     for value in values:
-        if value is None:
+        if value is None or math.isnan(value):
             continue
 
         sign, digits, exponent = value.normalize().as_tuple()
