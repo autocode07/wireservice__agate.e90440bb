@@ -47,6 +47,7 @@ class Patchable(object):
     the implementation of an existing method on the patched class.
     """
     @classmethod
+    @classmethod
     def monkeypatch(cls, patch_cls):
         """
         Dynamically add :code:`patch_cls` as a base class of this class.
@@ -54,10 +55,8 @@ class Patchable(object):
         :param patch_cls:
             The class to be patched on.
         """
-        if patch_cls in cls.__bases__:
-            return
-
-        cls.__bases__ += (patch_cls, )
+        if patch_cls not in cls.__bases__:
+            cls.__bases__ = cls.__bases__ + (patch_cls,)
 
 
 class NullOrder(object):
