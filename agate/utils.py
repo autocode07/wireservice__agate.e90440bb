@@ -70,10 +70,8 @@ class NullOrder(object):
         return False
 
     def __gt__(self, other):
-        if other is None:
-            return False
-
-        return True
+        """TODO: Implement this function"""
+        return not isinstance(other, NullOrder)
 
 
 class Quantiles(Sequence):
