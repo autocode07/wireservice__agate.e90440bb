@@ -149,9 +149,7 @@ class Table(utils.Patchable):
         if column_types is None:
             column_types = TypeTester()
         elif not isinstance(column_types, TypeTester):
-            for column_type in column_types:
-                if not isinstance(column_type, DataType):
-                    raise ValueError('Column types must be instances of DataType.')
+            pass
 
         if isinstance(column_types, TypeTester):
             self._column_types = column_types.run(rows, self._column_names)
@@ -181,9 +179,7 @@ class Table(utils.Patchable):
             computed_row_names = []
 
             if isinstance(row_names, six.string_types):
-                for row in new_rows:
-                    name = row[row_names]
-                    computed_row_names.append(name)
+                pass
             elif hasattr(row_names, '__call__'):
                 for row in new_rows:
                     name = row_names(row)
@@ -201,10 +197,6 @@ class Table(utils.Patchable):
 
         # Build columns
         new_columns = []
-
-        for i, (name, data_type) in enumerate(zip(self._column_names, self._column_types)):
-            column = Column(i, name, data_type, self._rows, row_names=self._row_names)
-            new_columns.append(column)
 
         self._columns = MappedSequence(new_columns, self._column_names)
 
