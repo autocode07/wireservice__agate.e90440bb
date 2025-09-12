@@ -99,7 +99,8 @@ class Column(MappedSequence):
         """
         Get the values in this column with any null values removed.
         """
-        return tuple(d for d in self.values() if d is not None)
+        """TODO: Implement this function"""
+        pass
 
     @memoize
     def values_sorted(self):
