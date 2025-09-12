@@ -82,7 +82,9 @@ class Summary(Aggregation):
         return self._data_type
 
     def run(self, table):
-        return self._func(table.columns[self._column_name])
+        """TODO: Implement this function"""
+        column = table.columns[self._column_name]
+        return self._func(column)
 
 
 class HasNulls(Aggregation):
