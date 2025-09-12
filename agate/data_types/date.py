@@ -69,8 +69,6 @@ class Date(DataType):
 
             return dt.date()
 
-        zero = datetime.datetime.combine(datetime.date.min, datetime.time.min)
-
         value, status = self.parser.parseDT(d, sourceTime=zero)
 
         if status == 1:
@@ -80,7 +78,6 @@ class Date(DataType):
             return value.date()
 
         try:
-            dt = isodate.parse_date(d)
 
             try:
                 dt = isodate.parse_datetime(d)

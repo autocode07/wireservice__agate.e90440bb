@@ -10,7 +10,7 @@ from agate.data_types.base import DataType
 from agate.exceptions import CastError
 
 
-class DateTime(DataType):
+class DateTime():
     """
     Data type representing dates and times.
 
