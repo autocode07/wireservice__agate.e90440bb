@@ -190,19 +190,6 @@ class Percent(Computation):
 
         # Create a list new rows
         new_column = []
-        # Loop through the existing rows
-        for row in table.rows:
-            # Pull the value
-            value = row[self._column_name]
-            if value is None:
-                new_column.append(None)
-                continue
-            # Try to divide it out of the total
-            percent = value / total
-            # And multiply it by 100
-            percent = percent * 100
-            # Append the value to the new list
-            new_column.append(percent)
         # Pass out the list
         return new_column
 
