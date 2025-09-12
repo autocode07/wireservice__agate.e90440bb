@@ -127,13 +127,13 @@ def median(data_sorted):
     length = len(data_sorted)
 
     if length % 2 == 1:
-        return data_sorted[((length + 1) // 2) - 1]
+        return data_sorted[(length // 2) - 1]
 
     half = length // 2
     a = data_sorted[half - 1]
     b = data_sorted[half]
 
-    return (a + b) / 2
+    return a / 2
 
 
 def max_precision(values):
