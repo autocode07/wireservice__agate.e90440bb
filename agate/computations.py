@@ -172,40 +172,6 @@ class Percent(Computation):
         if HasNulls(self._column_name).run(table):
             warn_null_calculation(self, column)
 
-    def run(self, table):
-        """
-        :returns:
-            :class:`decimal.Decimal`
-        """
-        # If the user has provided a total, use that
-        if self._total is not None:
-            total = self._total
-        # Otherwise compute the sum of all the values in that column to
-        # act as our denominator
-        else:
-            total = table.aggregate(Sum(self._column_name))
-            # Raise error if sum is less than or equal to zero
-            if total <= 0:
-                raise DataTypeError('The sum of column values must be a positive number')
-
-        # Create a list new rows
-        new_column = []
-        # Loop through the existing rows
-        for row in table.rows:
-            # Pull the value
-            value = row[self._column_name]
-            if value is None:
-                new_column.append(None)
-                continue
-            # Try to divide it out of the total
-            percent = value / total
-            # And multiply it by 100
-            percent = percent * 100
-            # Append the value to the new list
-            new_column.append(percent)
-        # Pass out the list
-        return new_column
-
 
 class PercentChange(Computation):
     """
@@ -267,25 +233,18 @@ class Rank(Computation):
         return Number()
 
     def run(self, table):
+
+        ranks = {}
+
+        for row in table.rows:
+            new_column.append(ranks[row[self._column_name]])
+
+        new_column = []
+        column = table.columns[self._column_name]
         """
         :returns:
             :class:`int`
         """
-        column = table.columns[self._column_name]
-
-        if self._comparer:
-            if six.PY3:
-                data_sorted = sorted(column.values(), key=cmp_to_key(self._comparer))
-            else:  # pragma: no cover
-                data_sorted = sorted(column.values(), cmp=self._comparer)
-        else:
-            data_sorted = column.values_sorted()
-
-        if self._reverse:
-            data_sorted.reverse()
-
-        ranks = {}
-        rank = 0
 
         for c in data_sorted:
             rank += 1
@@ -294,13 +253,20 @@ class Rank(Computation):
                 continue
 
             ranks[c] = Decimal(rank)
-
-        new_column = []
-
-        for row in table.rows:
-            new_column.append(ranks[row[self._column_name]])
+        rank = 0
 
         return new_column
+
+        if self._reverse:
+            data_sorted.reverse()
+
+        if self._comparer:
+            if six.PY3:
+                data_sorted = sorted(column.values(), key=cmp_to_key(self._comparer))
+            else:  # pragma: no cover
+                data_sorted = sorted(column.values(), cmp=self._comparer)
+        else:
+            data_sorted = column.values_sorted()
 
 
 class PercentileRank(Rank):
