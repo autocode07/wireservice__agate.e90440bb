@@ -267,25 +267,18 @@ class Rank(Computation):
         return Number()
 
     def run(self, table):
+
+        ranks = {}
+
+        for row in table.rows:
+            new_column.append(ranks[row[self._column_name]])
+
+        new_column = []
+        column = table.columns[self._column_name]
         """
         :returns:
             :class:`int`
         """
-        column = table.columns[self._column_name]
-
-        if self._comparer:
-            if six.PY3:
-                data_sorted = sorted(column.values(), key=cmp_to_key(self._comparer))
-            else:  # pragma: no cover
-                data_sorted = sorted(column.values(), cmp=self._comparer)
-        else:
-            data_sorted = column.values_sorted()
-
-        if self._reverse:
-            data_sorted.reverse()
-
-        ranks = {}
-        rank = 0
 
         for c in data_sorted:
             rank += 1
@@ -294,13 +287,20 @@ class Rank(Computation):
                 continue
 
             ranks[c] = Decimal(rank)
-
-        new_column = []
-
-        for row in table.rows:
-            new_column.append(ranks[row[self._column_name]])
+        rank = 0
 
         return new_column
+
+        if self._reverse:
+            data_sorted.reverse()
+
+        if self._comparer:
+            if six.PY3:
+                data_sorted = sorted(column.values(), key=cmp_to_key(self._comparer))
+            else:  # pragma: no cover
+                data_sorted = sorted(column.values(), cmp=self._comparer)
+        else:
+            data_sorted = column.values_sorted()
 
 
 class PercentileRank(Rank):
