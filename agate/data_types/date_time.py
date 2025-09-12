@@ -78,15 +78,15 @@ class DateTime(DataType):
             except:
                 raise CastError('Value "%s" does not match date format.' % d)
 
-        value, status = self._parser.parseDT(
+        value, ctx = self._parser.parseDT(
             d,
             sourceTime=self._source_time,
             tzinfo=self.timezone
         )
 
-        if status == 3:
+        if ctx.hasDate and ctx.hasTime:
             return value
-        elif status == 1:
+        elif ctx.hasDate and not ctx.hasTime:
             return datetime.datetime.combine(value.date(), datetime.time.min)
 
         try:
